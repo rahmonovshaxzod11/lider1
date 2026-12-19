@@ -297,7 +297,7 @@ function render(){
 sel.onchange=function(){lang=sel.value;try{localStorage.setItem("lq-lang",lang)}catch(e){}render()};
 render();
 
-var SB={url:"",key:""};
+var SB={url:"https://tjbjtnnucrrwlhzzomot.supabase.co",key:"sb_publishable_2dTtAf_AXmcimWMQgFEW9Q_G-E96mj6"};
 function sbH(x){return Object.assign({apikey:SB.key,Authorization:"Bearer "+SB.key,"Content-Type":"application/json"},x||{})}
 async function loadApproved(){
  var r=await fetch(SB.url+"/rest/v1/public_members?select=*&order=created_at.asc",{headers:sbH()});
