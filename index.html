@@ -68,6 +68,33 @@ input:focus,select:focus{outline:2px solid var(--brand);border-color:transparent
 .cert.empty .nm{opacity:.35}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 36px}
 @media(max-width:800px){.hero,.reg{grid-template-columns:1fr}.reg{padding:22px}.stats{gap:8px}.stat{padding:14px 6px}.stat b{font-size:26px}.stat span{font-size:11px}.logo span{display:none}}
+
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:64px}
+.tm{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 10px;text-align:center}
+.tm .av{width:84px;height:84px;margin:0 auto 8px;font-size:28px}
+.av{border-radius:50%;overflow:hidden;background:var(--soft);display:grid;place-items:center;color:var(--brand);font-weight:700}
+.av img,.coord i img{width:100%;height:100%;object-fit:cover;display:block}
+.coord i{overflow:hidden}
+.tm b{display:block;font-size:14px;word-break:break-word}.tm span{font-size:12px;color:var(--mute)}
+.tm em{display:inline-block;margin-top:6px;font-style:normal;font-size:11px;font-weight:600;background:var(--soft);color:var(--brand);border-radius:99px;padding:2px 9px}
+.emp{color:var(--mute);grid-column:1/-1}
+.cert{background:linear-gradient(135deg,#7c3aed,#ec4899 60%,#f59e0b)}
+.cert>div{border-color:#e9d5ff}
+.cert .lg,.cert .st{color:#a21caf}.cert h4{color:#7c3aed}
+.cert .no{background:#f5e9ff;color:#a21caf}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cert .no{background:#3b1a5a;color:#f0abfc}:root:not([data-theme="light"]) .cert h4{color:#c4a1ff}}
+.cph{width:96px;height:96px;margin:10px auto 0;border-radius:50%;overflow:hidden;border:3px solid #ec4899;background:#f5e9ff;display:grid;place-items:center;color:#a21caf;font-weight:800;font-size:32px}
+.cph img{width:100%;height:100%;object-fit:cover}
+.cert.empty .cph{opacity:.4}
+.cert .st{margin-top:10px;font-size:12px;font-weight:600}
+.adm{display:none;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;margin-bottom:40px}.adm.on{display:block}
+.arow{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 0;flex-wrap:wrap}
+.arow .av{width:52px;height:52px;font-size:18px;flex:none}
+.arow .t{flex:1;min-width:170px;font-size:14px;word-break:break-word}
+.arow button{padding:8px 14px;border-radius:10px;border:0;cursor:pointer;font:600 13px Poppins,sans-serif}
+.ok{background:#16a34a;color:#fff}.rm{background:#ef4444;color:#fff}.un{background:var(--soft);color:var(--brand)}
+.bd{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#fef3c7;color:#92400e}.bd.a{background:#dcfce7;color:#166534}
+.pv{max-width:90px;border-radius:12px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -104,6 +131,12 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 36px}
  <div class="grid" id="projGrid"></div>
 </section>
 
+<section id="jamoa">
+ <h2 data-t="tm"></h2>
+ <p class="sub" data-t="tms"></p>
+ <div class="team" id="team"></div>
+</section>
+
 <section id="royxat" class="reg">
  <div>
   <h2 data-t="rt"></h2>
@@ -111,6 +144,8 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 36px}
   <label for="fn" data-t="ln"></label><input id="fn" autocomplete="name" placeholder="Madina Karimova">
   <label for="ph" data-t="lp"></label><input id="ph" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67">
   <label for="pj" data-t="lj"></label><select id="pj"></select>
+  <label for="rl" data-t="rl"></label><select id="rl"><option value="member" data-t="ro1"></option><option value="coordinator" data-t="ro2"></option></select>
+  <label for="fl" data-t="lph"></label><input id="fl" type="file" accept="image/*"><img id="pv" class="pv" alt="" hidden>
   <div class="err" id="err"></div>
   <button class="btn" id="go" style="width:100%" data-t="go"></button>
   <div class="note" id="dbnote"></div>
@@ -121,14 +156,30 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 36px}
    <div class="lg">LIDER QIZLAR</div>
    <h4 data-t="ct"></h4>
    <div class="meta" data-t="cx"></div>
+   <div class="cph" id="cPh"></div>
    <div class="nm" id="cN"></div>
    <div class="meta" id="cP"></div>
    <div class="no" id="cNo">№ LQ-0000</div>
    <div class="meta" id="cD" style="margin-top:12px"></div>
+   <div class="st" id="cS"></div>
   </div></div>
  </div>
 </section>
-<footer data-t="ft"></footer>
+<section id="admin" class="adm">
+ <h2>Admin panel</h2>
+ <div id="aLogin">
+  <label for="aU">Login</label><input id="aU" autocomplete="username">
+  <label for="aP">Parol</label><input id="aP" type="password" autocomplete="current-password">
+  <div class="err" id="aE"></div>
+  <button class="btn" id="aGo">Kirish</button>
+ </div>
+ <div id="aBox" style="display:none">
+  <p class="sub" id="aInfo"></p>
+  <div id="aList"></div>
+  <button class="btn ghost" id="aOut" style="margin-top:14px">Chiqish</button>
+ </div>
+</section>
+<footer><span data-t="ft"></span> · <a href="#admin" style="color:inherit">Admin</a></footer>
 </div>
 
 <script>
@@ -137,7 +188,7 @@ uz:{n:"O‘zbekcha",loc:"uz-UZ",nav:"A’zo bo‘lish",tag:"Qizlar klubi · Tosh
 pn:["Rus tili kursi","Ingliz tili kursi","Kitobxon qizlar hamjamiyati","Biznes va startap","Liderlik va nutq"],
 pd:["Rus tilini noldan o‘rganish va so‘zlashuv amaliyoti.","Ingliz tili darslari va speaking club.","Birgalikda kitob o‘qish va muhokama.","G‘oyadan loyihagacha: tadbirkorlik ko‘nikmalari.","Ommaviy nutq va o‘ziga ishonch."],
 rt:"A’zo bo‘ling",rs:"Ro‘yxatdan o‘ting va a’zolik guvohnomangizni oling.",ln:"Ism va familiya",lp:"Telefon raqam",lj:"Loyiha",go:"Guvohnoma olish",ct:"A’zolik guvohnomasi",cx:"Ushbu guvohnoma egasi klub a’zosi ekanini tasdiqlaydi",cnm:"Ismingiz shu yerda",e1:"Ism va familiyangizni kiriting.",e2:"Telefon raqamni to‘g‘ri kiriting.",e3:"Saqlab bo‘lmadi, lekin guvohnomangiz tayyor.",dn:"Hozircha namunaviy rejim: ma’lumotlar saqlanmaydi.",ft:"© 2026 Lider qizlar klubi"},
-ru:{n:"Русский",loc:"ru-RU",nav:"Вступить",tag:"Клуб девушек · Ташкент",h1:"Будущее начинается с девушек-<span>лидеров</span>",p:"Lider qizlar — сообщество девушек для учёбы, роста и взаимной поддержки. Выберите один из наших проектов и присоединяйтесь к команде.",c1:"Регистрация",c2:"Проекты",role:"Основатель клуба и главный координатор",univ:"Ташкентский государственный экономический университет, 4 курс",s1:"Всего участниц",s2:"Проектов",s3:"Координаторов",pt:"Проекты клуба",ps:"У каждого проекта есть свой координатор.",co:"Координатор",cn:"Имя координатора",mem:"уч.",
+ru:{n:"Русский",loc:"ru-RU",nav:"Вступить",tag:"Клуб девушек · Ташкент",h1:"Будущее начинается с девушек-<span>лидеров</span>",p:"Лидер қизлар — сообщество девушек для учёбы, роста и взаимной поддержки. Выберите один из наших проектов и присоединяйтесь к команде.",c1:"Регистрация",c2:"Проекты",role:"Основатель клуба и главный координатор",univ:"Ташкентский государственный экономический университет, 4 курс",s1:"Всего участниц",s2:"Проектов",s3:"Координаторов",pt:"Проекты клуба",ps:"У каждого проекта есть свой координатор.",co:"Координатор",cn:"Имя координатора",mem:"уч.",
 pn:["Курс русского языка","Курс английского языка","Сообщество читающих девушек","Бизнес и стартапы","Лидерство и ораторство"],
 pd:["Изучение русского с нуля и разговорная практика.","Уроки английского и speaking club.","Совместное чтение и обсуждение книг.","От идеи до проекта: навыки предпринимателя.","Публичные выступления и уверенность в себе."],
 rt:"Станьте участницей",rs:"Зарегистрируйтесь и получите свидетельство о членстве.",ln:"Имя и фамилия",lp:"Номер телефона",lj:"Проект",go:"Получить свидетельство",ct:"Свидетельство о членстве",cx:"Подтверждает, что владелица является участницей клуба",cnm:"Ваше имя здесь",e1:"Введите имя и фамилию.",e2:"Введите корректный номер телефона.",e3:"Не удалось сохранить, но свидетельство готово.",dn:"Пока демо-режим: данные не сохраняются.",ft:"© 2026 Клуб Lider qizlar"},
@@ -171,73 +222,194 @@ pd:["Russisch von Grund auf mit Sprechpraxis.","Englischunterricht und Speaking 
 rt:"Werde Mitglied",rs:"Registriere dich und erhalte deine Mitgliedsurkunde.",ln:"Vor- und Nachname",lp:"Telefonnummer",lj:"Projekt",go:"Urkunde erhalten",ct:"Mitgliedsurkunde",cx:"Bestätigt, dass die Inhaberin Mitglied des Clubs ist",cnm:"Dein Name hier",e1:"Gib deinen vollständigen Namen ein.",e2:"Gib eine gültige Telefonnummer ein.",e3:"Speichern nicht möglich, aber deine Urkunde ist fertig.",dn:"Vorerst Demo-Modus: Daten werden nicht gespeichert.",ft:"© 2026 Lider qizlar Club"}
 };
 L.ru.p="Lider qizlar — сообщество девушек для учёбы, роста и взаимной поддержки. Выберите один из наших проектов и присоединяйтесь к команде.";
+var X={
+uz:{rl:"Kim sifatida?",ro1:"A’zo",ro2:"Koordinator",lph:"Rasm (ixtiyoriy)",pend:"Tasdiqlashni kutmoqda: admin tasdiqlagach saytda ko‘rinasiz.",appr:"✓ Tasdiqlangan",tm:"Jamoamiz",tms:"Tasdiqlangan a’zolar va koordinatorlar",te:"Hozircha tasdiqlangan a’zolar yo‘q.",e4:"Rasm yuklanmadi, rasmsiz davom etamiz."},
+ru:{rl:"Вы вступаете как",ro1:"Участница",ro2:"Координатор",lph:"Фото (необязательно)",pend:"Ожидает подтверждения: после одобрения админом вы появитесь на сайте.",appr:"✓ Подтверждено",tm:"Наша команда",tms:"Подтверждённые участницы и координаторы",te:"Пока нет подтверждённых участниц.",e4:"Фото не загрузилось, продолжаем без него."},
+en:{rl:"Joining as",ro1:"Member",ro2:"Coordinator",lph:"Photo (optional)",pend:"Awaiting approval: you will appear on the site once the admin approves.",appr:"✓ Approved",tm:"Our team",tms:"Approved members and coordinators",te:"No approved members yet.",e4:"Photo upload failed, continuing without it."},
+zh:{rl:"加入身份",ro1:"会员",ro2:"协调员",lph:"照片（可选）",pend:"等待审核：管理员批准后将显示在网站上。",appr:"✓ 已批准",tm:"我们的团队",tms:"已批准的会员和协调员",te:"暂无已批准的会员。",e4:"照片上传失败，将不带照片继续。"},
+es:{rl:"Me uno como",ro1:"Miembro",ro2:"Coordinadora",lph:"Foto (opcional)",pend:"Pendiente de aprobación: aparecerás en el sitio cuando el administrador lo apruebe.",appr:"✓ Aprobado",tm:"Nuestro equipo",tms:"Miembros y coordinadoras aprobadas",te:"Aún no hay miembros aprobadas.",e4:"No se pudo subir la foto, seguimos sin ella."},
+ar:{rl:"الانضمام بصفة",ro1:"عضوة",ro2:"منسّقة",lph:"صورة (اختياري)",pend:"بانتظار الموافقة: ستظهرين في الموقع بعد موافقة المشرف.",appr:"✓ تمت الموافقة",tm:"فريقنا",tms:"العضوات والمنسّقات المعتمدات",te:"لا توجد عضوات معتمدات بعد.",e4:"تعذّر رفع الصورة، سنتابع بدونها."},
+fr:{rl:"Je rejoins en tant que",ro1:"Membre",ro2:"Coordinatrice",lph:"Photo (facultatif)",pend:"En attente d’approbation : vous apparaîtrez sur le site après validation par l’admin.",appr:"✓ Approuvé",tm:"Notre équipe",tms:"Membres et coordinatrices approuvées",te:"Aucune membre approuvée pour l’instant.",e4:"Échec de l’envoi de la photo, on continue sans."},
+tr:{rl:"Katılma şekli",ro1:"Üye",ro2:"Koordinatör",lph:"Fotoğraf (isteğe bağlı)",pend:"Onay bekleniyor: yönetici onaylayınca sitede görüneceksin.",appr:"✓ Onaylandı",tm:"Ekibimiz",tms:"Onaylı üyeler ve koordinatörler",te:"Henüz onaylı üye yok.",e4:"Fotoğraf yüklenemedi, onsuz devam ediyoruz."},
+de:{rl:"Ich möchte beitreten als",ro1:"Mitglied",ro2:"Koordinatorin",lph:"Foto (optional)",pend:"Wartet auf Freigabe: Nach Bestätigung durch den Admin erscheinst du auf der Seite.",appr:"✓ Bestätigt",tm:"Unser Team",tms:"Bestätigte Mitglieder und Koordinatorinnen",te:"Noch keine bestätigten Mitglieder.",e4:"Foto-Upload fehlgeschlagen, wir machen ohne weiter."}
+};
+Object.keys(X).forEach(function(k){Object.assign(L[k],X[k])});
+
+/* Cloudinary: bu yerga o‘z cloud name va UNSIGNED upload preset nomingizni yozing.
+   API secret ni bu yerga HECH QACHON yozmang. */
+var CLOUD={name:"",preset:""};
+var ADMIN_HASH="2681db7b94746f26a57ddccf23563c6c5fe479fc9fb372f5e9ab49d7c5c2720f";
 var IDS=["rus","eng","book","biz","soft"],ICO=["🇷🇺","🇬🇧","📚","💡","🎤"];
-var lang="uz",counts={},total=0,db=null,saveOk=false,cert=null;
+var uid="",lang="uz",A=[],PEND=[],db=null,assets=null,okDb=false,cert=null,photoBlob=null,localPv="",unsub=null;
 var $=function(i){return document.getElementById(i)};
 try{var sv=localStorage.getItem("lq-lang");if(sv&&L[sv])lang=sv;else{var nl=(navigator.language||"uz").slice(0,2);if(L[nl])lang=nl}}catch(e){}
+try{var sc=localStorage.getItem("lq-cert");if(sc)cert=JSON.parse(sc)}catch(e){}
 var sel=$("lang");
 Object.keys(L).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=L[k].n;sel.appendChild(o)});
+
+function photoSrc(p){
+ if(!p||typeof p!=="string")return "";
+ if(p.indexOf("blob:")===0&&/^[0-9a-f]{16,64}$/i.test(p.slice(5)))return "/_blob/"+p.slice(5);
+ if(/^https:\/\/res\.cloudinary\.com\/[\w\-\/.%]+$/.test(p))return p;
+ return "";
+}
+function av(el,src,name){
+ el.textContent="";
+ if(src){var im=document.createElement("img");im.alt="";im.src=src;el.appendChild(im)}
+ else el.textContent=(name||"?").trim().charAt(0).toUpperCase();
+}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
 function render(){
  var T=L[lang];sel.value=lang;
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=T[e.getAttribute("data-t")]});
  document.querySelectorAll("[data-h]").forEach(function(e){e.innerHTML=T[e.getAttribute("data-h")]});
+ var counts={},coords={};
+ A.slice().sort(function(a,b){return (a.at||0)-(b.at||0)}).forEach(function(x){
+  counts[x.project]=(counts[x.project]||0)+1;
+  if(x.role==="coordinator"&&!coords[x.project])coords[x.project]=x;
+ });
  var g=$("projGrid"),s=$("pj"),cur=s.value;g.textContent="";s.textContent="";
  IDS.forEach(function(id,k){
-  var d=document.createElement("div");d.className="proj";
-  var a=document.createElement("div");a.className="ico";a.textContent=ICO[k];
-  var h=document.createElement("h3");h.textContent=T.pn[k];
-  var t=document.createElement("p");t.textContent=T.pd[k];
-  var c=document.createElement("div");c.className="coord";
-  var i=document.createElement("i");i.textContent=T.cn.charAt(0);
-  var w=document.createElement("div");var sm=document.createElement("small");sm.textContent=T.co;w.appendChild(sm);w.appendChild(document.createTextNode(T.cn));
-  var e=document.createElement("em");e.textContent=(counts[id]||0)+" "+T.mem;
-  c.appendChild(i);c.appendChild(w);c.appendChild(e);
-  d.appendChild(a);d.appendChild(h);d.appendChild(t);d.appendChild(c);g.appendChild(d);
-  var o=document.createElement("option");o.value=id;o.textContent=T.pn[k];s.appendChild(o);
+  var d=el("div","proj"),c=el("div","coord"),i=document.createElement("i"),w=document.createElement("div");
+  var cd=coords[id];
+  av(i,cd?photoSrc(cd.photo):"",cd?cd.name:T.cn);
+  w.appendChild(el("small",null,T.co));w.appendChild(document.createTextNode(cd?cd.name:T.cn));
+  c.appendChild(i);c.appendChild(w);c.appendChild(el("em",null,(counts[id]||0)+" "+T.mem));
+  d.appendChild(el("div","ico",ICO[k]));d.appendChild(el("h3",null,T.pn[k]));d.appendChild(el("p",null,T.pd[k]));d.appendChild(c);
+  g.appendChild(d);
+  var o=el("option",null,T.pn[k]);o.value=id;s.appendChild(o);
  });
  if(cur)s.value=cur;
- $("sTotal").textContent=total;
- if(!saveOk)$("dbnote").textContent=T.dn;
+ var tm=$("team");tm.textContent="";
+ if(!A.length)tm.appendChild(el("div","emp",T.te));
+ A.slice().sort(function(a,b){return (a.at||0)-(b.at||0)}).slice(0,80).forEach(function(x){
+  var c=el("div","tm"),a=el("div","av");av(a,photoSrc(x.photo),x.name);
+  c.appendChild(a);c.appendChild(el("b",null,x.name));
+  var k=IDS.indexOf(x.project);c.appendChild(el("span",null,k>=0?T.pn[k]:""));
+  c.appendChild(document.createElement("br"));
+  c.appendChild(el("em",null,x.role==="coordinator"?T.ro2:T.ro1));
+  tm.appendChild(c);
+ });
+ $("sTotal").textContent=A.length;
+ $("sCoord").textContent=A.filter(function(x){return x.role==="coordinator"}).length;
+ if(!okDb)$("dbnote").textContent=T.dn;
  if(cert){
   $("cert").classList.remove("empty");
-  $("cN").textContent=cert.n;$("cP").textContent=T.pn[IDS.indexOf(cert.p)];$("cNo").textContent="№ "+cert.no;
+  $("cN").textContent=cert.n;
+  var k2=IDS.indexOf(cert.p);$("cP").textContent=(k2>=0?T.pn[k2]:"")+" · "+(cert.role==="coordinator"?T.ro2:T.ro1);
+  $("cNo").textContent="№ "+cert.no;
   var dt;try{dt=new Date(cert.at).toLocaleDateString(T.loc,{year:"numeric",month:"long",day:"numeric"})}catch(e){dt=new Date(cert.at).toDateString()}
   $("cD").textContent=dt;
- }else{$("cN").textContent=T.cnm;$("cP").textContent=T.lj}
+  av($("cPh"),photoSrc(cert.ph)||localPv,cert.n);
+  var ok=A.some(function(x){return x.id===cert.id});
+  $("cS").textContent=ok?T.appr:T.pend;
+ }else{$("cN").textContent=T.cnm;$("cP").textContent=T.lj;$("cPh").textContent="★";$("cS").textContent=""}
  document.title="Lider qizlar";
 }
 sel.onchange=function(){lang=sel.value;try{localStorage.setItem("lq-lang",lang)}catch(e){}render()};
 render();
+
 (async function(){
  try{
-  var c=await claude.use("db");
-  if(!c)return;
-  db=c;
-  db.collection("members").onSnapshot(function(snap){
-   counts={};total=0;
-   snap.docs.forEach(function(d){var x=d.data()||{};total++;counts[x.project]=(counts[x.project]||0)+1});
-   render();
+  db=await claude.use("db");
+  try{assets=await claude.use("assets")}catch(e){}
+  try{var u=await claude.use("user");if(u)uid=await u.id()}catch(e){}
+  if(!db)return;
+  db.collection("approved").onSnapshot(function(snap){
+   A=snap.docs.map(function(d){var x=d.data()||{};x.id=d.id;return x});
+   okDb=true;$("dbnote").textContent="";render();
   },function(){});
-  saveOk=true;$("dbnote").textContent="";
+  okDb=true;$("dbnote").textContent="";
  }catch(e){}
 })();
+
+function shrink(file){return new Promise(function(res,rej){
+ var im=new Image(),u=URL.createObjectURL(file);
+ im.onload=function(){var m=640,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");
+  c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+  URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej()},"image/jpeg",.82)};
+ im.onerror=rej;im.src=u})}
+async function upload(blob){
+ if(CLOUD.name&&CLOUD.preset){
+  var f=new FormData();f.append("file",blob);f.append("upload_preset",CLOUD.preset);
+  var r=await fetch("https://api.cloudinary.com/v1_1/"+CLOUD.name+"/image/upload",{method:"POST",body:f});
+  var j=await r.json();if(!j.secure_url)throw new Error("up");return j.secure_url;
+ }
+ if(assets){var a=await assets.upload(blob);return "blob:"+a.id}
+ throw new Error("noup");
+}
+$("fl").onchange=async function(){
+ photoBlob=null;$("pv").hidden=true;var f=this.files&&this.files[0];if(!f)return;
+ try{photoBlob=await shrink(f);localPv=URL.createObjectURL(photoBlob);$("pv").src=localPv;$("pv").hidden=false}catch(e){photoBlob=null}
+};
 $("go").onclick=async function(){
- var T=L[lang],n=$("fn").value.trim(),ph=$("ph").value.trim(),pid=$("pj").value,er=$("err");
+ var T=L[lang],n=$("fn").value.trim(),ph=$("ph").value.trim(),pid=$("pj").value,role=$("rl").value,er=$("err");
  er.textContent="";
  if(n.length<3){er.textContent=T.e1;return}
  if(ph.replace(/\D/g,"").length<9){er.textContent=T.e2;return}
  var no="LQ-"+String(Math.floor(1000+Math.random()*9000));
- var id="m"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ var id=uid||("m"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
  var btn=$("go");btn.disabled=true;
- if(db&&saveOk){
-  try{await db.collection("members").doc(id).set({name:n,phone:ph,project:pid,cert:no,at:Date.now()})}
+ var ref="";
+ if(photoBlob){try{ref=await upload(photoBlob)}catch(e){er.textContent=T.e4}}
+ var at=Date.now();
+ if(db&&okDb){
+  try{await db.doc("pending/"+id).set({name:n,phone:ph,project:pid,role:role,photo:ref,cert:no,status:"pending",at:at})}
   catch(e){er.textContent=T.e3}
  }
  btn.disabled=false;
- cert={n:n,p:pid,no:no,at:Date.now()};render();
- $("cert").scrollIntoView({behavior:"smooth",block:"center"});
+ cert={id:id,n:n,p:pid,role:role,no:no,at:at,ph:ref};
+ try{localStorage.setItem("lq-cert",JSON.stringify(cert))}catch(e){}
+ render();$("cert").scrollIntoView({behavior:"smooth",block:"center"});
 };
+
+/* ---------- Admin ---------- */
+function route(){var on=location.hash==="#admin";$("admin").classList.toggle("on",on);if(on)$("admin").scrollIntoView()}
+window.addEventListener("hashchange",route);route();
+async function sha(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+$("aGo").onclick=async function(){
+ $("aE").textContent="";
+ var ok=false;
+ try{ok=$("aU").value.trim().toLowerCase()==="durdona"&&(await sha($("aP").value))===ADMIN_HASH}catch(e){}
+ if(!ok){$("aE").textContent="Login yoki parol noto‘g‘ri.";return}
+ $("aP").value="";$("aLogin").style.display="none";$("aBox").style.display="block";startAdmin();
+};
+$("aOut").onclick=function(){if(unsub){try{unsub()}catch(e){}unsub=null}PEND=[];$("aBox").style.display="none";$("aLogin").style.display="block";$("aList").textContent=""};
+function startAdmin(){
+ if(!db){$("aInfo").textContent="Baza ulanmagan: bu demo rejim.";return}
+ $("aInfo").textContent="Yuklanmoqda…";
+ unsub=db.collection("pending").onSnapshot(function(s){
+  PEND=s.docs.map(function(d){var x=d.data()||{};x.id=d.id;return x}).sort(function(a,b){return (b.at||0)-(a.at||0)});
+  drawAdmin();
+ },function(){$("aInfo").textContent="Ro‘yxatni o‘qib bo‘lmadi. Tasdiqlash uchun claude.ai da sayt egasi yoki Editor sifatida kirgan bo‘lishingiz kerak."});
+}
+async function act(fn){try{await fn()}catch(e){$("aInfo").textContent="Amal bajarilmadi: sayt egasi yoki Editor sifatida kirganingizni tekshiring."}}
+function drawAdmin(){
+ var T=L.uz,box=$("aList");box.textContent="";
+ var w=PEND.filter(function(x){return x.status!=="approved"}).length;
+ $("aInfo").textContent="Jami: "+PEND.length+" · Tasdiqlanmagan: "+w;
+ PEND.forEach(function(r){
+  var row=el("div","arow"),a=el("div","av");av(a,photoSrc(r.photo),r.name);
+  var t=el("div","t"),k=IDS.indexOf(r.project);
+  t.appendChild(el("b",null,r.name));t.appendChild(document.createElement("br"));
+  t.appendChild(document.createTextNode((r.phone||"")+" · "+(k>=0?T.pn[k]:"")+" · "+(r.role==="coordinator"?"Koordinator":"A’zo")+" · "+(r.cert||"")));
+  t.appendChild(document.createElement("br"));
+  var ap=r.status==="approved";t.appendChild(el("span",ap?"bd a":"bd",ap?"Tasdiqlangan":"Kutmoqda"));
+  row.appendChild(a);row.appendChild(t);
+  var b1=el("button",ap?"un":"ok",ap?"Tasdiqni bekor qilish":"Tasdiqlash");
+  b1.onclick=function(){act(async function(){
+   if(ap){await db.doc("approved/"+r.id).delete();await db.doc("pending/"+r.id).update({status:"pending"})}
+   else{await db.doc("approved/"+r.id).set({name:r.name,project:r.project,role:r.role,photo:r.photo||"",cert:r.cert||"",at:r.at||Date.now()});await db.doc("pending/"+r.id).update({status:"approved"})}
+  })};
+  var b2=el("button","rm","O‘chirish");
+  b2.onclick=function(){if(!confirmDel(r))return;act(async function(){try{await db.doc("approved/"+r.id).delete()}catch(e){}await db.doc("pending/"+r.id).delete()})};
+  row.appendChild(b1);row.appendChild(b2);box.appendChild(row);
+ });
+}
+var delArm=null;
+function confirmDel(r){if(delArm===r.id){delArm=null;return true}delArm=r.id;$("aInfo").textContent="“"+r.name+"” ni o‘chirish uchun “O‘chirish” tugmasini yana bir marta bosing.";return false}
 </script>
 </body>
 </html>
