@@ -165,21 +165,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 36px}
   </div></div>
  </div>
 </section>
-<section id="admin" class="adm">
- <h2>Admin panel</h2>
- <div id="aLogin">
-  <label for="aU">Login</label><input id="aU" autocomplete="username">
-  <label for="aP">Parol</label><input id="aP" type="password" autocomplete="current-password">
-  <div class="err" id="aE"></div>
-  <button class="btn" id="aGo">Kirish</button>
- </div>
- <div id="aBox" style="display:none">
-  <p class="sub" id="aInfo"></p>
-  <div id="aList"></div>
-  <button class="btn ghost" id="aOut" style="margin-top:14px">Chiqish</button>
- </div>
-</section>
-<footer><span data-t="ft"></span> · <a href="#admin" style="color:inherit">Admin</a></footer>
+<footer><span data-t="ft"></span> · <a href="/admin.html" style="color:inherit">Admin</a></footer>
 </div>
 
 <script>
@@ -311,18 +297,20 @@ function render(){
 sel.onchange=function(){lang=sel.value;try{localStorage.setItem("lq-lang",lang)}catch(e){}render()};
 render();
 
+var SB={url:"",key:""};
+function sbH(x){return Object.assign({apikey:SB.key,Authorization:"Bearer "+SB.key,"Content-Type":"application/json"},x||{})}
+async function loadApproved(){
+ var r=await fetch(SB.url+"/rest/v1/public_members?select=*&order=created_at.asc",{headers:sbH()});
+ if(!r.ok)throw new Error("load");
+ var j=await r.json();
+ A=j.map(function(x){return {id:x.id,name:x.name,project:x.project,role:x.role,photo:x.photo,cert:x.cert,at:Date.parse(x.created_at)||0}});
+ render();
+}
 (async function(){
- try{
-  db=await claude.use("db");
-  try{assets=await claude.use("assets")}catch(e){}
-  try{var u=await claude.use("user");if(u)uid=await u.id()}catch(e){}
-  if(!db)return;
-  db.collection("approved").onSnapshot(function(snap){
-   A=snap.docs.map(function(d){var x=d.data()||{};x.id=d.id;return x});
-   okDb=true;$("dbnote").textContent="";render();
-  },function(){});
-  okDb=true;$("dbnote").textContent="";
- }catch(e){}
+ if(!SB.url||!SB.key)return;
+ okDb=true;$("dbnote").textContent="";
+ try{await loadApproved()}catch(e){}
+ setInterval(function(){loadApproved().catch(function(){})},30000);
 })();
 
 function shrink(file){return new Promise(function(res,rej){
@@ -350,13 +338,13 @@ $("go").onclick=async function(){
  if(n.length<3){er.textContent=T.e1;return}
  if(ph.replace(/\D/g,"").length<9){er.textContent=T.e2;return}
  var no="LQ-"+String(Math.floor(1000+Math.random()*9000));
- var id=uid||("m"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+ var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():("m"+Date.now().toString(36)+Math.random().toString(36).slice(2,8));
  var btn=$("go");btn.disabled=true;
  var ref="";
  if(photoBlob){try{ref=await upload(photoBlob)}catch(e){er.textContent=T.e4}}
  var at=Date.now();
- if(db&&okDb){
-  try{await db.doc("pending/"+id).set({name:n,phone:ph,project:pid,role:role,photo:ref,cert:no,status:"pending",at:at})}
+ if(okDb){
+  try{var rr=await fetch(SB.url+"/rest/v1/members",{method:"POST",headers:sbH({Prefer:"return=minimal"}),body:JSON.stringify({id:id,name:n,phone:ph,project:pid,role:role,photo:ref,cert:no})});if(!rr.ok)throw new Error("ins")}
   catch(e){er.textContent=T.e3}
  }
  btn.disabled=false;
@@ -365,51 +353,6 @@ $("go").onclick=async function(){
  render();$("cert").scrollIntoView({behavior:"smooth",block:"center"});
 };
 
-/* ---------- Admin ---------- */
-function route(){var on=location.hash==="#admin";$("admin").classList.toggle("on",on);if(on)$("admin").scrollIntoView()}
-window.addEventListener("hashchange",route);route();
-async function sha(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
-$("aGo").onclick=async function(){
- $("aE").textContent="";
- var ok=false;
- try{ok=$("aU").value.trim().toLowerCase()==="durdona"&&(await sha($("aP").value))===ADMIN_HASH}catch(e){}
- if(!ok){$("aE").textContent="Login yoki parol noto‘g‘ri.";return}
- $("aP").value="";$("aLogin").style.display="none";$("aBox").style.display="block";startAdmin();
-};
-$("aOut").onclick=function(){if(unsub){try{unsub()}catch(e){}unsub=null}PEND=[];$("aBox").style.display="none";$("aLogin").style.display="block";$("aList").textContent=""};
-function startAdmin(){
- if(!db){$("aInfo").textContent="Baza ulanmagan: bu demo rejim.";return}
- $("aInfo").textContent="Yuklanmoqda…";
- unsub=db.collection("pending").onSnapshot(function(s){
-  PEND=s.docs.map(function(d){var x=d.data()||{};x.id=d.id;return x}).sort(function(a,b){return (b.at||0)-(a.at||0)});
-  drawAdmin();
- },function(){$("aInfo").textContent="Ro‘yxatni o‘qib bo‘lmadi. Tasdiqlash uchun claude.ai da sayt egasi yoki Editor sifatida kirgan bo‘lishingiz kerak."});
-}
-async function act(fn){try{await fn()}catch(e){$("aInfo").textContent="Amal bajarilmadi: sayt egasi yoki Editor sifatida kirganingizni tekshiring."}}
-function drawAdmin(){
- var T=L.uz,box=$("aList");box.textContent="";
- var w=PEND.filter(function(x){return x.status!=="approved"}).length;
- $("aInfo").textContent="Jami: "+PEND.length+" · Tasdiqlanmagan: "+w;
- PEND.forEach(function(r){
-  var row=el("div","arow"),a=el("div","av");av(a,photoSrc(r.photo),r.name);
-  var t=el("div","t"),k=IDS.indexOf(r.project);
-  t.appendChild(el("b",null,r.name));t.appendChild(document.createElement("br"));
-  t.appendChild(document.createTextNode((r.phone||"")+" · "+(k>=0?T.pn[k]:"")+" · "+(r.role==="coordinator"?"Koordinator":"A’zo")+" · "+(r.cert||"")));
-  t.appendChild(document.createElement("br"));
-  var ap=r.status==="approved";t.appendChild(el("span",ap?"bd a":"bd",ap?"Tasdiqlangan":"Kutmoqda"));
-  row.appendChild(a);row.appendChild(t);
-  var b1=el("button",ap?"un":"ok",ap?"Tasdiqni bekor qilish":"Tasdiqlash");
-  b1.onclick=function(){act(async function(){
-   if(ap){await db.doc("approved/"+r.id).delete();await db.doc("pending/"+r.id).update({status:"pending"})}
-   else{await db.doc("approved/"+r.id).set({name:r.name,project:r.project,role:r.role,photo:r.photo||"",cert:r.cert||"",at:r.at||Date.now()});await db.doc("pending/"+r.id).update({status:"approved"})}
-  })};
-  var b2=el("button","rm","O‘chirish");
-  b2.onclick=function(){if(!confirmDel(r))return;act(async function(){try{await db.doc("approved/"+r.id).delete()}catch(e){}await db.doc("pending/"+r.id).delete()})};
-  row.appendChild(b1);row.appendChild(b2);box.appendChild(row);
- });
-}
-var delArm=null;
-function confirmDel(r){if(delArm===r.id){delArm=null;return true}delArm=r.id;$("aInfo").textContent="“"+r.name+"” ni o‘chirish uchun “O‘chirish” tugmasini yana bir marta bosing.";return false}
 </script>
 </body>
 </html>
