@@ -323,7 +323,7 @@ async function upload(blob){
  if(CLOUD.name&&CLOUD.preset){
   var f=new FormData();f.append("file",blob);f.append("upload_preset",CLOUD.preset);
   var r=await fetch("https://api.cloudinary.com/v1_1/"+CLOUD.name+"/image/upload",{method:"POST",body:f});
-  var j=await r.json();if(!j.secure_url)throw new Error("up");return j.secure_url;
+  var j=await r.json();if(!j.secure_url)throw new Error((j.error&&j.error.message)||("HTTP "+r.status));return j.secure_url;
  }
  if(assets){var a=await assets.upload(blob);return "blob:"+a.id}
  throw new Error("noup");
@@ -341,7 +341,7 @@ $("go").onclick=async function(){
  var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():("m"+Date.now().toString(36)+Math.random().toString(36).slice(2,8));
  var btn=$("go");btn.disabled=true;
  var ref="";
- if(photoBlob){try{ref=await upload(photoBlob)}catch(e){er.textContent=T.e4}}
+ if(photoBlob){try{ref=await upload(photoBlob)}catch(e){console.error("Cloudinary:",e);er.textContent=T.e4+" ("+(e&&e.message?e.message:"")+")"}}
  var at=Date.now();
  if(okDb){
   try{var rr=await fetch(SB.url+"/rest/v1/members",{method:"POST",headers:sbH({Prefer:"return=minimal"}),body:JSON.stringify({id:id,name:n,phone:ph,project:pid,role:role,photo:ref,cert:no})});if(!rr.ok)throw new Error("ins")}
