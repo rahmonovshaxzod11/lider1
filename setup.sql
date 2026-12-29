@@ -23,3 +23,8 @@ create policy "admin delete" on public.members for delete to authenticated using
 create or replace view public.public_members as
  select id, name, project, role, photo, cert, created_at from public.members where status = 'approved';
 grant select on public.public_members to anon, authenticated;
+-- Jadvalga API orqali kirish huquqini berish (RLS qoidalari baribir amal qiladi)
+grant usage on schema public to anon, authenticated;
+grant insert on public.members to anon, authenticated;
+grant select, update, delete on public.members to authenticated;
+grant select on public.public_members to anon, authenticated;
