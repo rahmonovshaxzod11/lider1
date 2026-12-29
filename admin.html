@@ -32,7 +32,7 @@ input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--l
  <div class="tabs" id="tabs"></div><div id="list"></div>
 </div></div>
 <script>
-var SB={url:"https://tjbjtnnucrrwlhzzomot.supabase.co",key:"sb_publishable_2dTtAf_AXmcimWMQgFEW9Q_G-E96mj6"};
+var SB={url:"https://hhlpvhiqnexyjijtmubm.supabase.co",key:"sb_publishable_TH1cK7JZbyooZL_A2Z6Tag_HD1aJLqQ"};
 var DOMAIN="liderqizlar.uz";
 var IDS={rus:"Rus tili kursi",eng:"Ingliz tili kursi",book:"Kitobxon qizlar hamjamiyati",biz:"Biznes va startap",soft:"Liderlik va nutq"};
 var $=function(i){return document.getElementById(i)},tok="",rows=[],flt="all";
@@ -47,16 +47,16 @@ async function login(){
  var u=$("u").value.trim();if(u.indexOf("@")<0)u=u.toLowerCase()+"@"+DOMAIN;
  try{
   var r=await fetch(SB.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:SB.key,"Content-Type":"application/json"},body:JSON.stringify({email:u,password:$("p").value})});
-  var j=await r.json();if(!j.access_token)throw 0;
+  var j=await r.json();if(!j.access_token)throw new Error(j.error_code||j.error_description||j.msg||j.message||("HTTP "+r.status));
   tok=j.access_token;try{sessionStorage.setItem("lq-tok",tok)}catch(e){}
   $("p").value="";show(true);load();
- }catch(e){$("e").textContent="Login yoki parol noto‘g‘ri."}
+ }catch(e){$("e").textContent="Login yoki parol noto‘g‘ri."+(e&&e.message?" ("+e.message+")":"")}
 }
 function logout(m){tok="";try{sessionStorage.removeItem("lq-tok")}catch(e){}show(false);if(m)$("e").textContent=m}
 async function load(){
  try{
   var r=await fetch(SB.url+"/rest/v1/members?select=*&order=created_at.desc",{headers:H()});
-  if(r.status===401||r.status===403){logout("Sessiya tugagan, qaytadan kiring.");return}
+  if(r.status===401||r.status===403){var ej={};try{ej=await r.json()}catch(e){}if(ej.code==="42501"||/permission denied/i.test(ej.message||"")){$("info").textContent="Ruxsat yo‘q: "+(ej.message||r.status)+" — setup.sql dagi GRANT buyruqlarini ishga tushiring.";return}logout("Sessiya tugagan, qaytadan kiring. ("+(ej.message||r.status)+")");return}
   rows=await r.json();draw();
  }catch(e){$("info").textContent="Ro‘yxatni yuklab bo‘lmadi."}
 }
